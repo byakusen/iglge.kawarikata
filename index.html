@@ -187,6 +187,64 @@
   .key.go{background:var(--green);border-color:var(--green);color:#fff;font-size:17px}
   .key.go:hover{background:#358a5b}
   .key[disabled]{opacity:.35;cursor:default}
+  /* 式を考えよう：□ ○ ＋ × ＝ のキー */
+  .sym{flex:none;display:none;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:7px}
+  .qcard.shiki .sym{display:grid}
+  .qcard.done .sym{display:none}
+  .key.sy{font-size:26px}
+  .key.sy.b{color:var(--blue)} .key.sy.c{color:var(--pink)} .key.sy.o{color:var(--ink-soft)}
+  .qcard.shiki .ansbox{font-size:28px;letter-spacing:.04em}
+  .ansbox .sq{color:var(--blue)} .ansbox .ci{color:var(--pink)} .ansbox .op{color:var(--ink-soft)}
+  /* 式を考えよう：表の上に出すヒント（＋ ＋1 ×4 と 和） */
+  #hintD{display:none;margin-left:auto;flex:none;font-family:inherit;font-size:17px;font-weight:700;
+    color:#fff;background:#f39c12;border:none;border-radius:99px;padding:6px 18px 7px;cursor:pointer;
+    box-shadow:0 3px 0 #c27c0e,0 0 0 4px #fde3b5;animation:hintGlow 1.8s ease-in-out infinite;transition:transform .08s}
+  #hintD:active{transform:translateY(2px)}
+  #hintD.on{background:#fff;color:#e67e22;box-shadow:0 0 0 3px #f39c12;animation:none}
+  .qcard.shiki #hintD{display:block}
+  .qcard.done #hintD{display:none}
+  @keyframes hintGlow{0%,100%{box-shadow:0 3px 0 #c27c0e,0 0 0 4px #fde3b5}50%{box-shadow:0 3px 0 #c27c0e,0 0 0 8px #fdebc8}}
+  /* 式を考えよう タブの色 */
+  /* タブが6つになったので 少し小さく */
+  nav button{font-size:15px;padding:7px 12px 9px}
+  @media (max-width:1400px){
+    nav{gap:4px}
+    nav button{font-size:14px;padding:7px 9px 9px}
+    .newq{margin-left:12px}
+    header .chal-btn,body #test-btn{font-size:14px;padding:6px 11px 7px}
+  }
+  nav button.tab-shiki{background:#f3e9fb;color:#7b3fa8;border-color:#d7bdea}
+  nav button.tab-shiki:hover{background:#ead9f7;color:#5e2a86}
+  nav button.tab-shiki[aria-selected="true"]{background:#fff;color:#7b3fa8;border-color:#7b3fa8;box-shadow:0 -3px 0 #7b3fa8 inset}
+  /* どのように変わる：ふえる・へる */
+  .dirRow{flex:none;display:none;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:7px}
+  .qcard.kawari .dirRow{display:grid}
+  .qcard.done .dirRow{display:none}
+  .key.dir{font-size:20px}
+  .key.dir.sel{background:#fff6e6;border-color:var(--gold);color:#c46a00;box-shadow:0 0 0 2px #fbe4bd}
+  .key.dir.okd{background:#f1fbf5;border-color:var(--green);color:var(--green)}
+  .dirRow.ng{animation:shake .4s}
+  .qcard.kawari .unit{min-width:auto;white-space:nowrap}
+  /* 説明：ことばや数を えらぶ */
+  .choRow{flex:none;display:none;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0 8px;
+    padding:10px 8px;border:2.5px dashed #e88aa8;border-radius:12px;background:#fff}
+  .qcard.setsu .choRow{display:flex}
+  .qcard.setsu .qtext{font-size:clamp(23px,3.6vh,32px);line-height:1.75}
+  .qcard.setsu .key.cho{height:clamp(52px,7.5vh,66px);font-size:clamp(24px,3.4vh,30px);min-width:76px}
+  .qcard.setsu .ansrow,.qcard.setsu .pad,.qcard.done .choRow{display:none}
+  .key.cho{min-width:64px;padding:0 12px;font-size:22px;font-family:inherit}
+  .bk{display:inline-block;min-width:3em;padding:0 .3em;margin:0 .15em;text-align:center;line-height:1.35;
+    border:2.5px solid var(--blue);border-radius:8px;background:#fff;color:#d9302c;font-weight:700}
+  .bk.cur{border-color:var(--gold);background:#fff6e6;box-shadow:0 0 0 3px #fbe4bd;color:var(--gold)}
+  .bk.ng{animation:shake .4s}
+  .shint{position:absolute;transform:translate(-50%,-50%);z-index:4;pointer-events:none;
+    color:#e8452c;font-weight:700;font-size:clamp(21px,3.2vh,32px);line-height:1;white-space:nowrap;
+    text-shadow:0 0 3px #fff,0 0 3px #fff;animation:shintIn .35s ease-out}
+  .shint.sum{transform:translate(-50%,0);font-size:clamp(23px,3.5vh,35px);text-shadow:none}
+  @keyframes shintIn{from{opacity:0}to{opacity:1}}
+  .scroll.sumpad{padding-bottom:70px}
+  .clear .nextTbl{font-family:inherit;font-size:16px;font-weight:700;color:#fff;background:var(--green);
+    border:none;border-radius:20px;padding:9px 22px;cursor:pointer;box-shadow:0 2px 0 #2f7a50}
 
   .navrow{flex:none;display:flex;gap:7px;margin-top:8px}
   .navrow button{
@@ -288,6 +346,7 @@
       <div class="card qcard" id="qcard">
         <div class="qtop">
           <span class="qno" id="qno">もんだい 1</span>
+          <button id="hintD" type="button">💡 ヒント</button>
           <div class="dots" id="dots"></div>
         </div>
         <div class="hint" id="hint"></div>
@@ -296,6 +355,9 @@
           <div class="ansbox empty" id="ansbox">?</div>
           <span class="unit" id="unit"></span>
         </div>
+        <div class="sym" id="sym"></div>
+        <div class="dirRow" id="dirRow"></div>
+        <div class="choRow" id="choRow"></div>
         <div class="pad" id="pad"></div>
         <div class="clear" id="clearBox"></div>
         <div class="navrow">
@@ -821,11 +883,115 @@ function makeC(v){
 }
 makeC(CVARS[0]);
 
+/* ========= 式を考えよう タブ（3つの関係の表から ランダム） =========
+   □＋○＝きまった数 ／ □＋きまった数＝○ ／ □×きまった数＝○ のどれかの表を出して、
+   その式を □ ○ ＋ × ＝ と数字で 書く。もとの3タブの場面は こわさない。 */
+SCENES.push({ key:"e", noSlider:true, tab:"どのように変わる" },
+            { key:"f", noSlider:true, tab:"説明" },
+            { key:"d", noSlider:true, tab:"式を考えよう" });
+/* 3つの関係から ランダムに1つ えらんで、その場面を s に うつす（もとのタブは こわさない） */
+function pickInto(s){
+  const old=s.vari;
+  const t=rnd(0,2), src=SCENES[t], keep=Object.assign({},src);
+  const pick=list=>{ const c=list.filter(v=>v!==old); return c[rnd(0,c.length-1)]; };
+  if(t===0) makeA(pick(AVARS), SUMS[rnd(0,SUMS.length-1)]);
+  else if(t===1) makeB(pick(BVARS));
+  else makeC(pick(CVARS));
+  Object.keys(src).forEach(k=>{
+    if(!["key","tab","tabBtn","st","qs","noSlider","openEnd","xCells","yCells","tableEl","marker","wave"].includes(k)) s[k]=src[k];
+  });
+  Object.keys(src).forEach(k=>delete src[k]); Object.assign(src,keep);   // もとのタブに もどす
+  if(src.tabBtn) src.tabBtn.textContent=src.tab;
+  s.kind=t; s.openEnd = t!==0;
+}
+const fullSt=s=>({x:s.xs[0],seen:new Set(s.xs.map((_,i)=>i)),rule:false,q:0,sub:0,flash:false,ok:new Set(),input:"",dir:"",bk:0});
+function makeD(){
+  const s=SCENES[5];
+  pickInto(s);
+  s.qs=[{shiki:true,u:"",marks:true,
+    t:'表を見て、'+s.xLabel+'を '+SQ+'、'+s.yLabel+'を '+CI+' として、'+SQ+' と '+CI+' の 関係を <b>式</b> に 書きましょう。'}];
+  s.st={x:s.xs[0],seen:new Set(s.xs.map((_,i)=>i)),rule:false,q:0,sub:0,flash:false,ok:new Set(),input:""};
+}
+makeD();
+
+/* ========= どのように変わる タブ =========
+   □が ふえる／へる と、○は いくつずつ「ふえる」か「へる」か。数と ことばの 両方で答える。 */
+function makeE(){
+  const s=SCENES[3];
+  pickInto(s);
+  const d = s.kind===0 ? -1 : s.kind===1 ? 1 : s.f(1);      // □が1ふえたときの ○の変わり方
+  const q=(xs,ch,how)=>{
+    const n=ch*d;
+    return {kawari:true,marks:true,u:s.yw+' ずつ',a:Math.abs(n),dir:n>0?"ふえる":"へる",
+      t:s.xLabel+' '+SQ+' が <b>'+Math.abs(ch)+s.xw+'ずつ '+how+'</b> と、'+s.yLabel+' '+CI+' は どのように 変わりますか。'};
+  };
+  const chs=[1];                         // □が いくつずつ ふえる／へる か（1問ずつ ランダム）
+  const ch=chs[rnd(0,chs.length-1)];
+  s.qs=[q(Math.abs(ch),ch,ch>0?"ふえる":"へる")];
+  s.endless=true;                                        // つぎ→ で どんどん 新しい問題
+  s.st=fullSt(s);
+}
+makeE();
+
+/* ========= 説明 タブ =========
+   「表を □ に見ると、…」の □ に あてはまる ことばや数を えらぶ。 */
+function makeF(){
+  const s=SCENES[4];
+  pickInto(s);
+  const X=s.xLabel, Y=s.yLabel, B='<span class="bkx"></span>';
+  const nums=(must,lo,hi)=>{                       // えらぶ数：正しい数＋ちかい数 で 3こ
+    const set=new Set(must);
+    let guard=0;
+    while(set.size<3 && guard++<50){ const v=rnd(lo,hi); if(v>0) set.add(v); }
+    return [...set].sort((a,b)=>a-b).map(String);
+  };
+  let q1;
+  if(s.kind===0){
+    q1={t:'表を '+B+' に見ると、'+X+'と '+Y+'を たした数は、いつも '+B+' になっています。',
+        bks:["たて",String(s.sum)], opts:["横","たて"].concat(nums([s.sum],s.sum-2,s.sum+2))};
+  }else if(s.kind===1){
+    const k=s.f(0);
+    q1={t:'表を '+B+' に見ると、'+X+'に '+B+' を たした数が、'+Y+'を 表す数に なっています。',
+        bks:["たて",String(k)], opts:["横","たて"].concat(nums([k],1,k+2))};
+  }else{
+    const m=s.f(1);
+    q1={t:'表を '+B+' に見ると、'+X+'の '+B+' 倍が、'+Y+'を 表す数に なっています。',
+        bks:["たて",String(m)], opts:["横","たて"].concat(nums([m],Math.max(1,m-2),m+2))};
+  }
+  s.qs=[q1].map(q=>Object.assign(q,{setsu:true,u:"",marks:true}));   // 説明は たてに見る問題だけ
+  s.endless=true;                                        // つぎ→ で どんどん 新しい問題
+  s.st=fullSt(s);
+}
+makeF();
+
+/* 書いた式が 表のどの組でも なりたつか（□＋○＝9 も ○＝□×4 も 4×□＝○ も 正解） */
+function shikiOK(sc,str){
+  if(!str.includes("□")||!str.includes("○")) return false;
+  const p=str.split("＝"); if(p.length!==2||!p[0]||!p[1]) return false;
+  const ev=(e,x,y)=>{
+    let sum=0;
+    for(const tm of e.split("＋")){
+      if(!tm) return NaN;
+      let pr=1;
+      for(const f of tm.split("×")){
+        if(f==="□") pr*=x; else if(f==="○") pr*=y;
+        else if(/^[0-9]+$/.test(f)) pr*=Number(f); else return NaN;
+      }
+      sum+=pr;
+    }
+    return sum;
+  };
+  const holds=(x,y)=>{ const a=ev(p[0],x,y), b=ev(p[1],x,y); return !isNaN(a)&&!isNaN(b)&&a===b; };
+  if(holds(sc.xs[0],sc.f(sc.xs[0])+1)) return false;          // □＋○＝○＋□ のような いつも なりたつ式は ×
+  return sc.xs.concat([20,30]).every(x=>holds(x,sc.f(x)));
+}
+
 SCENES.forEach(s=>{
   const q0=s.qs[0];
   const x0 = (q0&&q0.fill) ? q0.fill[0] : s.xs[0];   // 表うめのときは最初に答えるマスから
   s.st={x:x0,seen:new Set([0]),rule:false,q:0,sub:0,flash:false,ok:new Set(),input:""};
 });
+[3,4,5].forEach(i=>{ SCENES[i].st.seen=new Set(SCENES[i].xs.map((_,j)=>j)); SCENES[i].st.dir=""; SCENES[i].st.bk=0; });   // 表は さいしょから ぜんぶ見える
 
 /* ================= 図 ================= */
 function buildRect(sc){
@@ -1296,8 +1462,42 @@ function paintTable(sc){
   sc.xCells.forEach((c,i)=>c.classList.toggle("now",i===cur));
   /* チャレンジ中は ○ の段をぜんぶかくす（式を使って考える） */
   sc.yCells.forEach((c,i)=>{c.classList.toggle("now",i===cur);c.classList.toggle("hid",ch||!sc.st.seen.has(i));});
-  paintMarker(sc); paintWave(sc);
-  setTimeout(()=>{ paintMarker(sc); paintWave(sc); },240);
+  paintMarker(sc); paintWave(sc); paintShikiHint(sc);
+  setTimeout(()=>{ paintMarker(sc); paintWave(sc); paintShikiHint(sc); },240);
+}
+
+/* 式を考えよう のヒント：上下の数のあいだに ＋（和）／＋1／×4 を書き、和のときは下に 和 を書く */
+function paintShikiHint(sc){
+  const t=sc.tableEl; if(!t) return;
+  const box=t.closest(".scroll");
+  if(box) box.classList.toggle("sumpad", sc.key==="d");   // 式を考えよう では いつも下を あけておく（ヒントで 表が 動かないように）
+  const on = sc.key==="d" && sc.st && sc.st.hint && !inChal();
+  if(!on || !sc.xCells || !sc.xCells.length){ t.querySelectorAll(".shint").forEach(e=>e.remove()); return; }
+  const x0=sc.xCells[0]; if(!x0.offsetHeight) return;
+  const mark = sc.kind===0 ? "＋" : sc.kind===1 ? "＋"+sc.f(0) : "×"+sc.f(1);
+  const lineY = x0.offsetTop + x0.offsetHeight;
+  /* もう 出ているときは 作りなおさず 場所だけ合わせる（ちかちか しないように） */
+  const old=[...t.querySelectorAll(".shint")];
+  let k=0;
+  const add=(txt,left,top,cls)=>{
+    let d=old[k++];
+    if(!d){ d=document.createElement("div"); t.appendChild(d); }
+    d.className="shint"+(cls?" "+cls:"");
+    if(d.textContent!==txt) d.textContent=txt;
+    d.style.left=left+"px"; d.style.top=top+"px";
+  };
+  const lab=t.querySelector(".row .rl");
+  if(lab) add(mark, lab.offsetLeft+lab.offsetWidth-22, lineY);   // 見出しの 右下にも
+  const n=Math.min(4,sc.xCells.length);
+  for(let i=0;i<n;i++){
+    const c=sc.xCells[i], cx=c.offsetLeft+c.offsetWidth/2;
+    add(mark, cx, lineY);
+    if(sc.kind===0){
+      const y=sc.yCells[i];
+      add(String(sc.sum), cx, y.offsetTop+y.offsetHeight+8, "sum");
+    }
+  }
+  old.slice(k).forEach(e=>e.remove());
 }
 
 /* ================= 画面 ================= */
@@ -1310,6 +1510,7 @@ SCENES.forEach((s,i)=>{
   const b=document.createElement("button");
   b.type="button"; b.textContent=s.tab; b.setAttribute("role","tab");
   b.onclick=()=>{act=i; if(inChal()) Challenge10.reset(); mount();};
+  if(s.key==="d") b.classList.add("tab-shiki");
   $("tabs").appendChild(b); s.tabBtn=b;
 });
 
@@ -1324,9 +1525,15 @@ $("newq").onclick=()=>{
   }else if(act===1){
     const cand=BVARS.filter(v=>v!==SCENES[1].vari);
     makeB(cand[Math.floor(Math.random()*cand.length)]);
-  }else{
+  }else if(act===2){
     const cand=CVARS.filter(v=>v!==SCENES[2].vari);
     makeC(cand[Math.floor(Math.random()*cand.length)]);
+  }else if(act===3){
+    makeE();
+  }else if(act===4){
+    makeF();
+  }else{
+    makeD();
   }
   if(inChal()) Challenge10.reset();
   mount();
@@ -1341,9 +1548,25 @@ PAD.forEach(k=>{
   b.onclick=()=>press(k);
   $("pad").appendChild(b);
 });
+["□","○","＋","×","＝"].forEach(k=>{
+  const b=document.createElement("button");
+  b.className="key sy "+(k==="□"?"b":k==="○"?"c":"o");
+  b.textContent=k; b.type="button";
+  b.onclick=()=>press(k);
+  $("sym").appendChild(b);
+});
+["ふえる","へる"].forEach(k=>{
+  const b=document.createElement("button");
+  b.className="key dir"; b.textContent=k; b.type="button"; b.dataset.dir=k;
+  b.onclick=()=>press(k);
+  $("dirRow").appendChild(b);
+});
 
 function press(k){
   const sc=S(), st=sc.st, q=sc.qs[st.q];
+  if("□○＋×＝".includes(k) && !(q&&q.shiki&&!inChal())) return;   // 記号は 式を考えよう のときだけ
+  if((k==="ふえる"||k==="へる") && !(q&&q.kawari&&!inChal())) return;
+  if(q&&q.setsu&&!inChal()) return;    // 説明は 下の ことばを えらぶ
   if(inChal()){                       /* --- 10問チャレンジ中 --- */
     if(!chalQ||chalQ.done) return;
     if(k==="けす"){ st.input=""; paintAns(); return; }
@@ -1352,6 +1575,19 @@ function press(k){
     st.input+=k; paintAns(); return;
   }
   if(st.ok.has(st.q)) return;
+  if(q.kawari){                       /* --- どのように変わる：数 と ふえる／へる --- */
+    if(k==="ふえる"||k==="へる"){ st.dir=k; paintAns(); return; }
+    if(k==="けす"){ st.input=""; st.dir=""; paintAns(); return; }
+    if(k==="こたえ"){ check(); return; }
+    if(st.input.length>=3) return;
+    st.input+=k; paintAns(); return;
+  }
+  if(q.shiki){                        /* --- 式を考えよう：けすは 1字ずつ --- */
+    if(k==="けす"){ st.input=[...st.input].slice(0,-1).join(""); paintAns(); return; }
+    if(k==="こたえ"){ check(); return; }
+    if([...st.input].length>=12) return;
+    st.input+=k; paintAns(); return;
+  }
   if(k==="けす"){ st.input=""; paintAns(); return; }
   if(k==="こたえ"){ check(); return; }
   if(st.input.length>=3) return;
@@ -1395,6 +1631,13 @@ function paintAns(){
   const st=S().st, box=$("ansbox");
   box.classList.remove("ng");
   box.textContent = st.input==="" ? "?" : st.input;
+  const qq=S().qs[st.q], okNow=!inChal() && (st.ok.has(st.q)||st.flash);
+  document.querySelectorAll("#dirRow .key").forEach(b=>{
+    const on=!!(qq&&qq.kawari) && (okNow ? b.dataset.dir===qq.dir : b.dataset.dir===st.dir);
+    b.classList.toggle("sel", on && !okNow); b.classList.toggle("okd", on && okNow);
+  });
+  if(st.input!=="" && /[□○＋×＝]/.test(st.input))
+    box.innerHTML=[...st.input].map(c=>c==="□"?'<span class="sq">□</span>':c==="○"?'<span class="ci">○</span>':"＋×＝".includes(c)?'<span class="op">'+c+'</span>':c).join("");
   box.classList.toggle("empty", st.input==="");
   box.classList.toggle("ok", inChal() ? !!(chalQ&&chalQ.done) : (st.ok.has(st.q)||st.flash));
 }
@@ -1410,6 +1653,34 @@ function check(){
     return;
   }
   if(q.fill){ fillStep(true); return; }
+  if(q.kawari){                       /* --- どのように変わる --- */
+    if(!st.dir){                      // ふえる・へる を まだ えらんでいない
+      const r=$("dirRow"); r.classList.remove("ng"); void r.offsetWidth; r.classList.add("ng");
+      return;
+    }
+    if(Number(st.input)!==q.a || st.dir!==q.dir){
+      applyJudge({ok:false});
+      const box=$("ansbox");
+      box.classList.remove("ng"); void box.offsetWidth; box.classList.add("ng");
+      setTimeout(()=>{ st.input=""; st.dir=""; paintAns(); },500);
+      return;
+    }
+    st.flash=true; st.ok.add(st.q);
+    paintAns(); paintDots(); celebrate();
+    const g=GEN; setTimeout(()=>{ if(g===GEN) advance(); },1500);
+    return;
+  }
+  if(q.shiki){                        /* --- 式を考えよう --- */
+    if(!shikiOK(sc,st.input)){
+      const box=$("ansbox");
+      box.classList.remove("ng"); void box.offsetWidth; box.classList.add("ng");
+      return;                         // 書いた式は 消さずに のこす（なおせるように）
+    }
+    st.flash=true; st.ok.add(st.q);
+    paintAns(); paintDots(); celebrate();
+    const g=GEN; setTimeout(()=>{ if(g===GEN) advance(); },1500);
+    return;
+  }
   if(Number(st.input)!==q.a){
     applyJudge({ok:false});             // 📝 まちがいを 数える（テストの練習のとき）
     const box=$("ansbox");
@@ -1430,6 +1701,7 @@ function check(){
 
 function advance(){
   const sc=S(), st=sc.st;
+  if(sc.endless && st.ok.size===sc.qs.length){ $("newq").click(); return; }   // どのように変わる・説明：つぎの問題へ
   if(st.ok.size===sc.qs.length){ showClear(); return; }
   let n=st.q;
   for(let i=1;i<=sc.qs.length;i++){ const j=(st.q+i)%sc.qs.length; if(!st.ok.has(j)){n=j;break;} }
@@ -1463,6 +1735,12 @@ function paintQ(){
     $("qno").textContent="もんだい "+(st.q+1);
     $("qtext").innerHTML=q.t;
   }
+  $("qcard").classList.toggle("shiki", !!q.shiki && !inChal());
+  $("qcard").classList.toggle("kawari", !!q.kawari && !inChal());
+  $("qcard").classList.toggle("setsu", !!q.setsu && !inChal());
+  if(!st.ok.has(st.q)){ st.dir=""; st.bk=0; }
+  $("hintD").classList.toggle("on", !!st.hint);
+  if(q.setsu && !inChal()) paintSetsu();
   if(sc.tableEl) sc.tableEl.classList.toggle("marks", !!q.marks);
   if(sc.xCells) paintTable(sc);   // もんだい2以降では赤わく・色づけを消す
   const hint=$("hint");
@@ -1470,8 +1748,46 @@ function paintQ(){
   else{ hint.innerHTML=""; hint.classList.remove("show"); }
   $("unit").textContent=q.u;
   $("prev").disabled = st.q===0;
-  $("next").disabled = st.q===sc.qs.length-1;
+  $("next").disabled = sc.endless ? false : st.q===sc.qs.length-1;
   paintAns(); paintDots();
+}
+
+/* 説明：文の □ と、えらぶ ことば・数 */
+function paintSetsu(){
+  const sc=S(), st=sc.st, q=sc.qs[st.q];
+  const done=st.ok.has(st.q);
+  let i=0;
+  $("qtext").innerHTML='<div>'+q.t.replace(/<span class="bkx"><\/span>/g,()=>{
+    const j=i++;
+    if(done||j<st.bk) return '<span class="bk">'+q.bks[j]+'</span>';
+    return '<span class="bk'+(j===st.bk?' cur':'')+'">　</span>';
+  })+'</div>';
+  const row=$("choRow"); row.innerHTML="";
+  q.opts.forEach(o=>{
+    const b=document.createElement("button");
+    b.className="key cho"; b.type="button"; b.textContent=o;
+    b.onclick=()=>pickSetsu(o);
+    row.appendChild(b);
+  });
+}
+function pickSetsu(o){
+  const sc=S(), st=sc.st, q=sc.qs[st.q];
+  if(inChal()||!q.setsu||st.ok.has(st.q)) return;
+  if(o!==q.bks[st.bk]){
+    applyJudge({ok:false});
+    const c=$("qtext").querySelector(".bk.cur");
+    if(c){ c.classList.remove("ng"); void c.offsetWidth; c.classList.add("ng"); }
+    return;
+  }
+  st.bk++;
+  if(st.bk>=q.bks.length){
+    st.ok.add(st.q); st.flash=true;
+    paintSetsu(); paintDots(); celebrate();
+    const g=GEN; setTimeout(()=>{ if(g===GEN) advance(); },1700);
+    return;
+  }
+  try{ snd.currentTime=0; snd.play(); }catch(e){}
+  paintSetsu();
 }
 
 function showClear(){
@@ -1482,13 +1798,18 @@ function showClear(){
     else f+='<span class="'+(p.k==="b"?"b":p.k==="c"?"c":"n")+'">'+p.v+'</span>';
   });
   f+='</div>';
-  box.innerHTML='<div class="big">ぜんぶ せいかい！</div>'+f+'<div class="rule">'+sc.rule+'</div>';
+  box.innerHTML='<div class="big">'+(sc.key==="d"?'せいかい！':'ぜんぶ せいかい！')+'</div>'+f+'<div class="rule">'+sc.rule+'</div>';
+  if(sc.key==="d"||sc.key==="e"||sc.key==="f"){
+    box.innerHTML+='<button class="nextTbl" type="button">つぎの 表へ →</button>';
+    box.querySelector(".nextTbl").onclick=()=>$("newq").click();
+  }
   $("qcard").classList.add("done");
   $("qno").textContent="まとめ";
 }
 
+$("hintD").onclick=()=>{ const sc=S(); if(sc.key!=="d") return; sc.st.hint=!sc.st.hint; $("hintD").classList.toggle("on",!!sc.st.hint); paintTable(sc); };
 $("prev").onclick=()=>{const st=S().st; if(st.q>0){st.q--;st.input="";paintQ();}};
-$("next").onclick=()=>{const sc=S(),st=sc.st; if(st.q<sc.qs.length-1){st.q++;st.input="";paintQ();}};
+$("next").onclick=()=>{const sc=S(),st=sc.st; if(sc.endless){ $("newq").click(); return; } if(st.q<sc.qs.length-1){st.q++;st.input="";paintQ();}};
 
 function syncFig(){
   const sc=S();
@@ -1535,6 +1856,7 @@ function nextChalQ(){
   chalQ=genChalQ(sc);
   $("qcard").classList.remove("done");
   $("qcard").classList.add("chal");
+  $("qcard").classList.remove("shiki","kawari","setsu");
   $("qno").textContent="チャレンジ "+Math.min(Challenge10.state.no+1,Challenge10.state.total)+"問め";
   $("qtext").innerHTML=chalQ.t;
   $("unit").textContent=chalQ.u;
@@ -1581,6 +1903,9 @@ document.addEventListener("keydown",e=>{
   if(/^[0-9]$/.test(e.key)) press(e.key);
   else if(e.key==="Enter"){ e.preventDefault(); press("こたえ"); }   // 押したばかりのボタンが もう一度 押されないように
   else if(e.key==="Backspace"||e.key==="Delete") press("けす");
+  else if(e.key==="+") press("＋");
+  else if(e.key==="*"||e.key==="x") press("×");
+  else if(e.key==="=") press("＝");
 });
 
 /* ================= 📝 テストの練習 ⓪つなぎ（kawarikata 用） =================
@@ -1618,15 +1943,15 @@ function makeScene(md){
 function testQs(sc,tab){
   const q=sc.qs, v=sc.vari;
   const ask=(x,rev)=> rev
-    ? {t:sc.yLabel+' '+CI+' が <b>'+sc.f(x)+sc.yw+'</b> のときの、'+sc.xLabel+' '+SQ+' は何'+sc.xw+'ですか。',a:x,u:sc.xw,marks:true}
-    : {t:sc.xLabel+' '+SQ+' が <b>'+x+sc.xw+'</b> のときの、'+sc.yLabel+' '+CI+' は何'+sc.yw+'ですか。',a:sc.f(x),u:sc.yw,marks:true};
+    ? {t:sc.yLabel+' '+CI+' が <b>'+sc.f(x)+sc.yw+'</b> のときの、'+sc.xLabel+' '+SQ+' は何'+sc.xw+'ですか。',a:x,u:sc.xw,marks:true,hint:sc.hintEq}
+    : {t:sc.xLabel+' '+SQ+' が <b>'+x+sc.xw+'</b> のときの、'+sc.yLabel+' '+CI+' は何'+sc.yw+'ですか。',a:sc.f(x),u:sc.yw,marks:true,hint:sc.hintEq};
   if(tab===0){
     const [x1,x2]=pickN(2,sc.xs);
     return [q[0],q[1],q[3],ask(x1,false),ask(x2,true)];
   }
   let pool=sc.qpool.filter(x=>x!==v.big && !sc.xs.includes(x));   // 表にない数で 逆算
   if(!pool.length) pool=sc.qpool.filter(x=>x!==v.big);
-  const big=Object.assign({},q[3]); delete big.hint;
+  const big=Object.assign({},q[3]);   // 式（見つけた式）を 出して もとめる
   return [q[0],q[1],q[2],big,ask(pickN(1,pool)[0],true)];
 }
 
