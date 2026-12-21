@@ -207,6 +207,8 @@
   #hintD.on{background:#fff;color:#e67e22;box-shadow:0 0 0 3px #f39c12;animation:none}
   .qcard.shiki #hintD{display:block}
   .qcard.kawari #hintD{display:block}   /* ふえる・へる の問題にも ヒント */
+  .qcard.dochi #hintD{display:block}    /* 式はどっち にも ヒント */
+  .qcard.setsu #hintD{display:block}    /* 説明 にも ヒント */
   .qcard.done #hintD{display:none}
   @keyframes hintGlow{0%,100%{box-shadow:0 3px 0 #c27c0e,0 0 0 4px #fde3b5}50%{box-shadow:0 3px 0 #c27c0e,0 0 0 8px #fdebc8}}
   /* 式を考えよう タブの色 */
@@ -267,11 +269,17 @@
   @keyframes shintIn{from{opacity:0}to{opacity:1}}
   .scroll.sumpad{padding-bottom:70px}
   /* ふえる・へる のヒント：表の上下に やじるし と「1ふえる」 */
-  .scroll.kpad{padding-top:80px;padding-bottom:80px}
+  .scroll.kpad{padding-top:66px;padding-bottom:36px}
+  .qcard.etab.kawari .qtext{padding-top:clamp(6px,1.5vh,14px)}          /* どのように変わる：問題文が 答えの わくと かさならないように */
+  .qcard.etab.kawari .dirRow{margin-bottom:clamp(10px,2.5vh,26px)}
+  /* 式を考えよう のヒント：3れつめから右を かくす */
+  .shcover{position:absolute;z-index:5;pointer-events:none;display:grid;place-items:center;
+    border:2.5px solid var(--line);border-radius:10px;color:#9fb1bf;font-size:clamp(16px,2.3vh,20px);font-weight:700;
+    background:repeating-linear-gradient(-45deg,#f7fafc,#f7fafc 8px,#eef3f7 8px,#eef3f7 16px);animation:shintIn .35s ease-out}
   .khint{position:absolute;z-index:4;pointer-events:none;animation:shintIn .35s ease-out}
   .khint svg{position:absolute;left:0;top:0;overflow:visible}
   .khint .klab{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap;line-height:1;
-    color:#e8452c;font-weight:700;font-size:clamp(22px,3.3vh,32px);text-shadow:0 0 3px #fff,0 0 3px #fff}
+    color:#e8452c;font-weight:700;font-size:clamp(19px,2.8vh,27px);text-shadow:0 0 3px #fff,0 0 3px #fff}
   .clear .nextTbl{font-family:inherit;font-size:16px;font-weight:700;color:#fff;background:var(--green);
     border:none;border-radius:20px;padding:9px 22px;cursor:pointer;box-shadow:0 2px 0 #2f7a50}
 
@@ -926,9 +934,9 @@ SCENES.push({ key:"e", noSlider:true, tab:"どのように変わる" },
             { key:"f", noSlider:true, tab:"説明" },
             { key:"d", noSlider:true, tab:"式を考えよう" });
 /* 3つの関係から ランダムに1つ えらんで、その場面を s に うつす（もとのタブは こわさない） */
-function pickInto(s){
+function pickInto(s,tt){
   const old=s.vari;
-  const t=rnd(0,2), src=SCENES[t], keep=Object.assign({},src);
+  const t=(tt===undefined)?rnd(0,2):tt, src=SCENES[t], keep=Object.assign({},src);
   const pick=list=>{ const c=list.filter(v=>v!==old); return c[rnd(0,c.length-1)]; };
   if(t===0) makeA(pick(AVARS), SUMS[rnd(0,SUMS.length-1)]);
   else if(t===1) makeB(pick(BVARS));
@@ -942,9 +950,19 @@ function pickInto(s){
 }
 const fullSt=s=>({x:s.xs[0],seen:new Set(s.xs.map((_,i)=>i)),rule:false,q:0,sub:0,flash:false,ok:new Set(),input:"",dir:"",bk:0});
 let dSub=0;                                   // 式を考えよう の 小タブ：0＝式はどっち／1＝式を書こう
+/* 式を考えよう：和・たし算・かけ算 を 均等に 出す（小タブごとに 3つずつの ふくろから 順に 取りだす） */
+const DBAG=[[],[]], DLAST=[-1,-1];
+function nextDKind(){
+  const bag=DBAG[dSub];
+  if(!bag.length){
+    bag.push(...shuffle([0,1,2]));
+    if(bag[0]===DLAST[dSub]) bag.push(bag.shift());   // ふくろの さかいめで 同じ 関係が 続かないように
+  }
+  return DLAST[dSub]=bag.shift();
+}
 function makeD(){
   const s=SCENES[5];
-  pickInto(s);
+  pickInto(s,nextDKind());
   if(dSub===0){
     /* 式はどっち：表の 1れつめに 合う 3つの 式（＋／和／×）から 正しい1つを えらぶ */
     const x0=s.xs[0], y0=s.f(x0);
@@ -1509,8 +1527,8 @@ function paintTable(sc){
   sc.xCells.forEach((c,i)=>c.classList.toggle("now",i===cur));
   /* チャレンジ中は ○ の段をぜんぶかくす（式を使って考える） */
   sc.yCells.forEach((c,i)=>{c.classList.toggle("now",i===cur);c.classList.toggle("hid",ch||!sc.st.seen.has(i));});
-  paintMarker(sc); paintWave(sc); paintShikiHint(sc); paintKawariHint(sc);
-  setTimeout(()=>{ paintMarker(sc); paintWave(sc); paintShikiHint(sc); paintKawariHint(sc); },240);
+  paintMarker(sc); paintWave(sc); paintShikiHint(sc); paintKawariHint(sc); paintCover(sc);
+  setTimeout(()=>{ paintMarker(sc); paintWave(sc); paintShikiHint(sc); paintKawariHint(sc); paintCover(sc); },240);
 }
 
 /* ふえる・へる のヒント：1れつめ→2れつめ に、上は「1ふえる」と やじるし、下は やじるしだけ */
@@ -1526,7 +1544,7 @@ function paintKawariHint(sc){
   if(!a.offsetHeight) return;
   const x1=a.offsetLeft+a.offsetWidth/2, x2=b.offsetLeft+b.offsetWidth/2, w=x2-x1;
   const top=a.offsetTop, H=ya.offsetTop+ya.offsetHeight-top;
-  const T=72, M=24, sw=w+M*2, sh=T+H+60;
+  const T=64, M=24, sw=w+M*2, sh=T+H+60;
   const fresh=!h;
   if(fresh){ h=document.createElement("div"); h.className="khint"; t.appendChild(h); }
   h.style.left=(x1-M)+"px"; h.style.top=(top-T)+"px";
@@ -1535,7 +1553,7 @@ function paintKawariHint(sc){
   const html='<div class="klab" style="left:'+(sw/2)+'px">'+(sc.xs[1]-sc.xs[0])+'ふえる</div>'+
     '<svg width="'+sw+'" height="'+sh+'" viewBox="0 0 '+sw+' '+sh+'">'+
     '<defs><marker id="kArw" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="'+C+'"/></marker></defs>'+
-    arc(up,up-40)+arc(dn,dn+40)+'</svg>';
+    arc(up,up-32)+arc(dn,dn+30)+'</svg>';
   if(h.dataset.k!==html){ h.innerHTML=html; h.dataset.k=html; }   // 同じなら かきなおさない（ちかちか しないように）
 }
 
@@ -1559,18 +1577,25 @@ function paintShikiHint(sc){
     if(d.textContent!==txt) d.textContent=txt;
     d.style.left=left+"px"; d.style.top=top+"px";
   };
-  const lab=t.querySelector(".row .rl");
-  if(lab) add(mark, lab.offsetLeft+lab.offsetWidth-22, lineY);   // 見出しの 右下にも
-  const n=Math.min(4,sc.xCells.length);
-  for(let i=0;i<n;i++){
-    const c=sc.xCells[i], cx=c.offsetLeft+c.offsetWidth/2;
-    add(mark, cx, lineY);
-    if(sc.kind===0){
-      const y=sc.yCells[i];
-      add(String(sc.sum), cx, y.offsetTop+y.offsetHeight+8, "sum");
-    }
-  }
+  /* ＋・×の しるしと 和の数は 出さない（ヒントは 3れつめから右を かくすだけ） */
   old.slice(k).forEach(e=>e.remove());
+}
+
+/* ヒントで 表の 右がわを 上から かくす（見る ところを しぼる）
+   式を考えよう・どのように変わる：1〜2れつめを のこす／説明：1れつめだけ のこす */
+function paintCover(sc){
+  const t=sc.tableEl; if(!t) return;
+  const q=sc.qs[sc.st.q];
+  const on=!!(sc.st && sc.st.hint && !inChal() && q && sc.xCells);
+  const from = !on ? 0 : sc.key==="d" ? 2 : (sc.key==="e" && q.kawari) ? 2 : (sc.key==="f" && q.setsu) ? 1 : 0;
+  let cv=t.querySelector(".shcover");
+  if(!from || sc.xCells.length<=from){ if(cv) cv.remove(); return; }
+  const c2=sc.xCells[from], last=sc.xCells[sc.xCells.length-1], yl=sc.yCells[sc.yCells.length-1];
+  if(!c2.offsetHeight) return;
+  if(!cv){ cv=document.createElement("div"); cv.className="shcover"; t.appendChild(cv); }
+  cv.style.left=(c2.offsetLeft-2)+"px"; cv.style.top=(c2.offsetTop-6)+"px";
+  cv.style.width=(last.offsetLeft+last.offsetWidth-c2.offsetLeft+20)+"px";
+  cv.style.height=(yl.offsetTop+yl.offsetHeight-c2.offsetTop+12)+"px";
 }
 
 /* ================= 画面 ================= */
@@ -1828,7 +1853,7 @@ function paintQ(){
     $("qtext").innerHTML=q.t;
   }
   $("qcard").classList.toggle("shiki", !!q.shiki && !inChal());
-  $("hintD").style.display = (sc.key==="d" || (q.kawari && !inTest())) ? "" : "none";   // 💡ヒントは 式を考えよう と ふえる・へる の問題
+  $("hintD").style.display = (sc.key==="d" || (q.kawari && !inTest()) || (q.setsu && !inChal())) ? "" : "none";   // 💡ヒントは 式を考えよう と ふえる・へる の問題
   $("qcard").classList.toggle("kawari", !!q.kawari && !inChal());
   $("qcard").classList.toggle("setsu", !!q.setsu && !inChal());
   $("qcard").classList.toggle("dochi", !!q.dochi && !inChal());
@@ -1930,7 +1955,7 @@ function showClear(){
   $("qno").textContent="まとめ";
 }
 
-$("hintD").onclick=()=>{ const sc=S(), qq=sc.qs[sc.st.q]; if(sc.key!=="d" && !(qq&&qq.kawari)) return; sc.st.hint=!sc.st.hint; $("hintD").classList.toggle("on",!!sc.st.hint); paintTable(sc); };
+$("hintD").onclick=()=>{ const sc=S(), qq=sc.qs[sc.st.q]; if(sc.key!=="d" && !(qq&&(qq.kawari||qq.setsu))) return; sc.st.hint=!sc.st.hint; $("hintD").classList.toggle("on",!!sc.st.hint); paintTable(sc); };
 $("prev").onclick=()=>{const st=S().st; if(st.q>0){st.q--;st.input="";paintQ();}};
 $("next").onclick=()=>{const sc=S(),st=sc.st; if(sc.endless){ $("newq").click(); return; } if(st.q<sc.qs.length-1){st.q++;st.input="";paintQ();}};
 
@@ -2006,6 +2031,7 @@ function mount(){
   SCENES.forEach((s,i)=>s.tabBtn.setAttribute("aria-selected",i===act));
   $("dsub").style.display = sc.key==="d" ? "flex" : "none";            // 小タブは 式を考えよう だけ
   $("qcard").classList.toggle("dtab", sc.key==="d");
+  $("qcard").classList.toggle("etab", sc.key==="e");
   [...$("dsub").children].forEach((b,i)=>b.setAttribute("aria-selected",i===dSub));
   $("newq").style.display = "";
   $("probText").innerHTML=sc.prob;
